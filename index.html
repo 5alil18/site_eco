@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleFashion - Boutique de Vêtements</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="sifo.css">
+    <link rel="stylesheet" href="aos/aos.css">
+</head>
+
+<body>
+    <nav class="navbar men" id="navbar" data-aos="fade-in" data-aos-duration="1000">
+        <div class="nav-content">
+            <div class="logo" data-aos="fade-in" data-aos-duration="1200" data-aos-delay="200">
+                <div class="logo-img-wrapper">
+                    <img src="brand.jpg" alt="Sifo store" class="logo-img" />
+                </div>
+                <span class="logo-text">RASMA</span>
+            </div>
+            <div class="gender-switch" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="400">
+                <button class="switch-btn active" id="menBtn" onclick="switchGender('men')">
+                    <i class="fas fa-mars"></i> Hommes
+                </button>
+                <button class="switch-btn" id="womenBtn" onclick="switchGender('women')">
+                    <i class="fas fa-venus"></i> Femmes
+                </button>
+            </div>
+
+            <div class="cart-icon" onclick="showCart()" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="600">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="hero-section" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="200">
+            <h1 class="hero-title" data-aos="fade-in" data-aos-duration="1200" data-aos-delay="400">Découvrez Votre Style</h1>
+            <p class="hero-subtitle" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="600">Des vêtements tendance pour tous les goûts</p>
+        </div>
+
+        <div class="loading" id="loading" data-aos="fade-in" data-aos-duration="800">
+            <div class="spinner"></div>
+            <p>Chargement des produits...</p>
+        </div>
+
+        <div class="products-grid" id="productsGrid" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="300">
+        </div>
+
+        <div class="order-section" id="orderSection" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="200">
+            <h2 style="color: white; text-align: center; margin-top: 3rem;" data-aos="fade-in" data-aos-duration="800" data-aos-delay="400">Commander</h2>
+            <form id="orderForm" class="order-form" data-aos="fade-in" data-aos-duration="1000" data-aos-delay="600">
+                <div class="form-row" data-aos="fade-in" data-aos-duration="800" data-aos-delay="800">
+                    <div class="form-group" data-aos="fade-in" data-aos-duration="600" data-aos-delay="900">
+                        <label for="firstName">Prénom</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Votre prénom" required />
+                    </div>
+                    <div class="form-group" data-aos="fade-in" data-aos-duration="600" data-aos-delay="1000">
+                        <label for="lastName">Nom</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Votre nom" required />
+                    </div>
+                </div>
+
+                <div class="form-row" data-aos="fade-in" data-aos-duration="800" data-aos-delay="1000">
+                    <div class="form-group">
+                        <label for="wilaya">Wilaya :</label>
+                        <select id="wilaya" name="wilaya" required>
+                            <option value="">-- Choisir une wilaya --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Nouvelle section pour choisir la plateforme de messagerie -->
+                <div class="form-row" data-aos="fade-in" data-aos-duration="800" data-aos-delay="1100">
+                    <div class="form-group">
+                        <label>Plateforme de messagerie :</label>
+                        <div class="platform-selection" style="text-align: center; margin: 1rem 0;">
+                            <button type="button" id="whatsappBtn" class="platform-btn active" onclick="changeMessagingPlatform('whatsapp')">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </button>
+                            <button type="button" id="telegramBtn" class="platform-btn" onclick="changeMessagingPlatform('telegram')">
+                                <i class="fab fa-telegram-plane"></i> Telegram
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row" data-aos="fade-in" data-aos-duration="800" data-aos-delay="1200">
+                    <div class="form-group" data-aos="fade-in" data-aos-duration="600" data-aos-delay="1300">
+                        <label>Produits dans le panier</label>
+                        <div id="cartItems" class="cart-items-display"></div>
+                    </div>
+                    <div class="form-group" data-aos="fade-in" data-aos-duration="600" data-aos-delay="1400">
+                        <label>Total</label>
+                        <div class="total-box"><span id="totalPrice">0</span> da</div>
+                    </div>
+                </div>
+
+                <div class="form-actions" data-aos="fade-in" data-aos-duration="800" data-aos-delay="1400">
+                    <button type="button" id="clearCart" class="clear-cart" data-aos="fade-in" data-aos-duration="600" data-aos-delay="1500">Vider le panier</button>
+                    <button type="submit" class="submit-order" data-aos="fade-in" data-aos-duration="600" data-aos-delay="1600">
+                        <i class="fab fa-whatsapp"></i> Valider la commande via WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="aos/aos.js"></script>
+    <script src="sifo.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 50
+        });
+    </script>
+</body>
+
+</html>

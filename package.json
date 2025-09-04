@@ -1,0 +1,18 @@
+{
+  "name": "rasma-direct-links",
+  "version": "1.0.0",
+  "description": "Site RASMA avec envoi direct via liens WhatsApp et Telegram",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Ouvrez index.html dans votre navigateur'",
+    "serve": "npx serve .",
+    "dev": "npx live-server"
+  },
+  "keywords": ["whatsapp", "telegram", "ecommerce", "rasma", "direct-links"],
+  "author": "RASMA Team",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.0",
+    "live-server": "^1.2.2"
+  }
+}
